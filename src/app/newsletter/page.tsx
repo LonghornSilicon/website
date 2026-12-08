@@ -4,10 +4,9 @@ import { issuePath, issues } from "@/data/newsletters";
 
 export const metadata: Metadata = {
   title: "Newsletter",
-  description:
-    "Longhorn Silicon Monthly: every issue of the club newsletter, newest first.",
+  description: "Every issue of the Longhorn Silicon newsletter, newest first.",
   openGraph: {
-    title: "Longhorn Silicon Monthly",
+    title: "Longhorn Silicon Newsletter",
     description: "Every issue of the club newsletter, newest first.",
     url: "/newsletter",
     images: [{ url: issues[0].cover.src }],
@@ -20,7 +19,7 @@ export default function NewsletterIndexPage() {
       <div className="mx-auto max-w-[1200px]">
         <header className="border-border max-w-[760px] border-b pb-10 md:pb-14">
           <h1 className="font-display text-ink text-[clamp(40px,7vw,80px)] leading-[1.02] font-semibold tracking-[-0.035em]">
-            Longhorn Silicon Monthly
+            Longhorn Silicon Newsletter
           </h1>
         </header>
 

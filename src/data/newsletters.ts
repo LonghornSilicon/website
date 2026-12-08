@@ -1,4 +1,5 @@
 import { issue as september2026 } from "@/data/newsletters/2026-09";
+import { issue as fall2026 } from "@/data/newsletters/2026-12";
 
 export type Photo = {
   src: string;
@@ -12,7 +13,7 @@ export type NewsletterIssue = {
   /** Folder name under /public/newsletter, e.g. "2026-09" */
   slug: string;
   number: number;
-  /** Cover line for the issue, e.g. "September 2026" */
+  /** Cover line for the issue, e.g. "September 2026" or "Fall 2026" */
   month: string;
   /** Headline of the editors' note */
   title: string;
@@ -29,7 +30,7 @@ export type NewsletterIssue = {
  * photos you want on the site) into /public/newsletter/<slug>/, describe the
  * issue in src/data/newsletters/<slug>.ts, and add it to the top of this list.
  */
-export const issues: NewsletterIssue[] = [september2026];
+export const issues: NewsletterIssue[] = [fall2026, september2026];
 
 export const latestIssue = issues[0];
 
