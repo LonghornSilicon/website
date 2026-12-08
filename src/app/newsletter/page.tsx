@@ -26,11 +26,22 @@ export default function NewsletterIndexPage() {
         <ol className="list-none">
           {issues.map((issue) => {
             const href = issuePath(issue);
-            // Portrait covers get the tall card; landscape ones keep their width.
+            // Portrait covers get the tall narrow card. Landscape covers are
+            // shown uncropped and take a wider column so they stand as tall
+            // as the text beside them.
             const landscape = issue.cover.width > issue.cover.height;
-            const coverAspect = landscape
-              ? "aspect-[16/10]"
-              : "aspect-[4/3] md:aspect-[4/5]";
+            const coverCol = landscape
+              ? "md:col-span-6 lg:col-span-5"
+              : "md:col-span-4 lg:col-span-3";
+            const textCol = landscape
+              ? "md:col-span-6 lg:col-span-7"
+              : "md:col-span-8 lg:col-span-7";
+            const coverImg = landscape
+              ? "h-auto w-full"
+              : "aspect-[4/3] w-full object-cover md:aspect-[4/5]";
+            const coverSizes = landscape
+              ? "(max-width: 768px) 100vw, 500px"
+              : "(max-width: 768px) 100vw, 300px";
             return (
               <li
                 key={issue.slug}
@@ -40,7 +51,7 @@ export default function NewsletterIndexPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-card block overflow-hidden md:col-span-4 lg:col-span-3"
+                  className={`rounded-card block overflow-hidden ${coverCol}`}
                   aria-label={`Open issue ${issue.number}, ${issue.title} (PDF)`}
                 >
                   <Image
@@ -48,12 +59,12 @@ export default function NewsletterIndexPage() {
                     alt={issue.cover.alt}
                     width={issue.cover.width}
                     height={issue.cover.height}
-                    sizes="(max-width: 768px) 100vw, 300px"
-                    className={`${coverAspect} w-full object-cover transition-transform duration-500 hover:scale-[1.02]`}
+                    sizes={coverSizes}
+                    className={`${coverImg} transition-transform duration-500 hover:scale-[1.02]`}
                     priority
                   />
                 </a>
-                <div className="flex flex-col md:col-span-8 lg:col-span-7">
+                <div className={`flex flex-col ${textCol}`}>
                   <p className="text-ink-muted text-[14px]">
                     Issue {issue.number}, {issue.month}
                   </p>
