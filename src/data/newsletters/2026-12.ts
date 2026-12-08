@@ -70,7 +70,7 @@ export const issue: NewsletterIssue = {
   title: "Fall in review",
   summary:
     "The performance model now matches the Coral RTL within 3%, engineers from Apple reviewed the design on November 18, and Reef has a tapeout date: May 19, 2027. Each team reports on October and November and on what comes before the first netlist in January.",
-  cover: photos.stairs,
+  cover: photos.appleReview,
   pdf: `${dir}/longhorn-silicon-newsletter-2026-fall.pdf`,
   photos: [
     photos.appleReview,

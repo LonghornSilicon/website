@@ -26,6 +26,11 @@ export default function NewsletterIndexPage() {
         <ol className="list-none">
           {issues.map((issue) => {
             const href = issuePath(issue);
+            // Portrait covers get the tall card; landscape ones keep their width.
+            const landscape = issue.cover.width > issue.cover.height;
+            const coverAspect = landscape
+              ? "aspect-[16/10]"
+              : "aspect-[4/3] md:aspect-[4/5]";
             return (
               <li
                 key={issue.slug}
@@ -44,7 +49,7 @@ export default function NewsletterIndexPage() {
                     width={issue.cover.width}
                     height={issue.cover.height}
                     sizes="(max-width: 768px) 100vw, 300px"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.02] md:aspect-[4/5]"
+                    className={`${coverAspect} w-full object-cover transition-transform duration-500 hover:scale-[1.02]`}
                     priority
                   />
                 </a>
